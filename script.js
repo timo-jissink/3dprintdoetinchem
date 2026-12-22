@@ -1,5 +1,6 @@
 // Aanmeldingen worden via FormSubmit direct gemaild naar CONTACT_EMAIL.
 const CONTACT_EMAIL = "info@tjprojects.nl";
+const CC_EMAIL = "arpadroid@gmail.com";
 const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
 (function () {
@@ -61,7 +62,7 @@ const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   }
 
   function mailtoUrl(d) {
-    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
+    return "mailto:" + CONTACT_EMAIL + "?cc=" + CC_EMAIL + "&subject=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
   }
 
   function showConfirm(title, text, d, withFallback) {
@@ -92,6 +93,7 @@ const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
     const payload = {
       _subject: subject(d),
       _replyto: d.email,
+      _cc: CC_EMAIL,
       _template: "table",
       _captcha: "false",
       _honey: form._honey.value,
