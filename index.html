@@ -43,7 +43,7 @@
           <a class="btn" href="#aanmelden">Meld je vrijblijvend aan</a>
           <a class="btn btn-ghost" href="#leren">Bekijk wat je leert</a>
         </div>
-        <p class="fine">Prijs en definitieve avond volgen zodra de groep compleet is.</p>
+        <p class="fine">Op maandag- of woensdagavond. Prijs en startdatum volgen zodra de groep compleet is.</p>
       </div>
       <figure class="hero-photo">
         <div class="photo-frame"><img src="img/red-figure.jpg" width="900" height="1584" alt="Glanzend rode 3D-geprinte figuur met een vlag, staand op een ronde sokkel" fetchpriority="high"></div>
@@ -56,7 +56,7 @@
     <div class="wrap">
       <ul class="strip">
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Doetinchem</b><small>locatie van de cursus</small></span></li>
-        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><b>Start in maart 2027</b><small>dag in overleg</small></span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><b>Start in maart 2027</b><small>maandag- of woensdagavond</small></span></li>
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><span><b>Voor beginners</b><small>geen voorkennis nodig</small></span></li>
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.8 14.4c2.5.1 4.3 1.7 4.8 4.1"/></svg></span><span><b>Kleine groep</b><small>persoonlijke begeleiding</small></span></li>
       </ul>
@@ -114,8 +114,8 @@
         <h2>Vrijblijvend aanmelden</h2>
         <p>Laat je gegevens achter, dan laten we je weten wanneer de cursus in maart 2027 start. Je zit nergens aan vast.</p>
         <ul class="signup-points">
-          <li>Geef aan welke avonden jou uitkomen</li>
-          <li>Prijs en definitieve avond volgen zodra de groep compleet is</li>
+          <li>De cursus is op maandag- of woensdagavond: laat weten wanneer je kunt</li>
+          <li>Prijs en startdatum volgen zodra de groep compleet is</li>
           <li>Vragen? Mail gerust naar <a href="mailto:info@tjprojects.nl">info@tjprojects.nl</a></li>
         </ul>
       </div>
@@ -131,14 +131,18 @@
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
           </div>
           <fieldset class="field">
-            <legend>Voorkeursavond <span class="opt">(meer mag)</span></legend>
+            <legend>Op welke avond(en) kun je? <span class="opt">(kies er één of allebei)</span></legend>
             <div class="checks">
-              <label class="check"><input type="checkbox" name="avond" value="Maandag"><span>Maandag</span></label>
-              <label class="check"><input type="checkbox" name="avond" value="Dinsdag"><span>Dinsdag</span></label>
-              <label class="check"><input type="checkbox" name="avond" value="Woensdag"><span>Woensdag</span></label>
-              <label class="check"><input type="checkbox" name="avond" value="Donderdag"><span>Donderdag</span></label>
-              <label class="check"><input type="checkbox" name="avond" value="Maakt niet uit"><span>Maakt niet uit</span></label>
+              <label class="check"><input type="checkbox" name="avond" value="Maandagavond"><span>Maandagavond</span></label>
+              <label class="check"><input type="checkbox" name="avond" value="Woensdagavond"><span>Woensdagavond</span></label>
             </div>
+            <label class="pref">Eventuele voorkeur <span class="opt">(optioneel)</span>
+              <select name="voorkeur">
+                <option value="">Geen voorkeur</option>
+                <option value="Liefst maandag">Liefst maandag</option>
+                <option value="Liefst woensdag">Liefst woensdag</option>
+              </select>
+            </label>
           </fieldset>
           <div class="field">
             <label for="bericht">Bericht of ervaring <span class="opt">(optioneel)</span></label>

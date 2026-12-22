@@ -185,3 +185,6 @@ textarea { resize: vertical; min-height: 90px; }
   .nav-links .btn-small { padding: 7px 10px; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.pref { display:block; margin-top:14px; font-weight:600; font-size:.95rem; color:var(--muted); }
+.pref select { display:block; margin-top:6px; padding:9px 12px; border-radius:12px; border:1.5px solid #D8D2C4; background:#fff; font:inherit; font-weight:500; color:var(--ink); }

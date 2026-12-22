@@ -27,8 +27,9 @@ const MAIL_SUBJECT = "Interesse 3D-print cursus Doetinchem";
     const naam = form.naam.value.trim();
     const email = form.email.value.trim();
     const avonden = Array.from(form.querySelectorAll('input[name="avond"]:checked')).map((c) => c.value);
+    const voorkeur = form.voorkeur.value;
     const bericht = form.bericht.value.trim();
-    return { naam, email, avonden, bericht };
+    return { naam, email, avonden, voorkeur, bericht };
   }
 
   function summaryText(d) {
@@ -37,7 +38,8 @@ const MAIL_SUBJECT = "Interesse 3D-print cursus Doetinchem";
       "",
       "Naam: " + d.naam,
       "E-mailadres: " + d.email,
-      "Voorkeursavond: " + (d.avonden.length ? d.avonden.join(", ") : "niet opgegeven"),
+      "Beschikbaar op: " + (d.avonden.length ? d.avonden.join(", ") : "niet opgegeven"),
+      "Voorkeur: " + (d.voorkeur || "geen voorkeur"),
       "Bericht: " + (d.bericht || "-"),
     ].join("\n");
   }
@@ -70,6 +72,7 @@ const MAIL_SUBJECT = "Interesse 3D-print cursus Doetinchem";
     const d = collect();
     if (!d.naam) return showError("Vul je naam in.", form.naam);
     if (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return showError("Vul een geldig e-mailadres in.", form.email);
+    if (!d.avonden.length) return showError("Kies op welke avond(en) je kunt.", form.querySelector('input[name="avond"]'));
 
     if (FORM_ENDPOINT) {
       const btn = form.querySelector('button[type="submit"]');
@@ -78,7 +81,7 @@ const MAIL_SUBJECT = "Interesse 3D-print cursus Doetinchem";
         const res = await fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ naam: d.naam, email: d.email, voorkeursavond: d.avonden.join(", "), bericht: d.bericht, _subject: MAIL_SUBJECT }),
+          body: JSON.stringify({ naam: d.naam, email: d.email, beschikbaar: d.avonden.join(", "), voorkeur: d.voorkeur || "geen voorkeur", bericht: d.bericht, _subject: MAIL_SUBJECT }),
         });
         if (!res.ok) throw new Error("status " + res.status);
         showConfirm("Je aanmelding is ontvangen. We laten je weten wanneer de cursus in maart 2027 start.", d, false);
