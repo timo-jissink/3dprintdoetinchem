@@ -1,5 +1,6 @@
-// Aanmelden gaat via het mailprogramma van de bezoeker.
+// Aanmeldingen worden via FormSubmit direct gemaild naar CONTACT_EMAIL.
 const CONTACT_EMAIL = "info@tjprojects.nl";
+const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
 (function () {
   const form = document.getElementById("signup-form");
@@ -11,6 +12,9 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
   const copyBtn = document.getElementById("copy-btn");
   const copyStatus = document.getElementById("copy-status");
   const againBtn = document.getElementById("again-btn");
+  const summaryWrap = document.getElementById("summary-wrap");
+  const confirmTitle = document.getElementById("confirm-title");
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   function showError(msg, el) {
     errorEl.textContent = msg;
@@ -60,7 +64,21 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
     return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
   }
 
-  form.addEventListener("submit", function (e) {
+  function showConfirm(title, text, d, withFallback) {
+    form.hidden = true;
+    confirmTitle.textContent = title;
+    confirmText.textContent = text;
+    summaryWrap.hidden = !withFallback;
+    if (withFallback) {
+      summaryEl.value = "Aan: " + CONTACT_EMAIL + "\nOnderwerp: " + subject(d) + "\n\n" + body(d).replace(/\r\n/g, "\n");
+      mailLink.href = mailtoUrl(d);
+      copyStatus.textContent = "";
+    }
+    confirmEl.hidden = false;
+    confirmEl.focus();
+  }
+
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorEl.hidden = true;
     const d = collect();
@@ -71,15 +89,41 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return showError("Vul een geldig e-mailadres in.", form.email);
     if (!d.avonden.length) return showError("Kies op welke avond(en) je kunt.", form.querySelector('input[name="avond"]'));
 
-    const url = mailtoUrl(d);
-    window.location.href = url;
-    form.hidden = true;
-    confirmText.textContent = "Je mailprogramma opent nu met je aanmelding aan " + CONTACT_EMAIL + ". Druk daar op verzenden. Opent er niets? Klik op de knop hieronder of kopieer de tekst en mail die zelf naar " + CONTACT_EMAIL + ".";
-    summaryEl.value = "Aan: " + CONTACT_EMAIL + "\nOnderwerp: " + subject(d) + "\n\n" + body(d).replace(/\r\n/g, "\n");
-    mailLink.href = url;
-    copyStatus.textContent = "";
-    confirmEl.hidden = false;
-    confirmEl.focus();
+    const payload = {
+      _subject: subject(d),
+      _replyto: d.email,
+      _template: "table",
+      _captcha: "false",
+      _honey: form._honey.value,
+      "Naam": d.naam,
+      "Adres": d.adres,
+      "Postcode en woonplaats": d.postcode + " " + d.woonplaats,
+      "E-mail": d.email,
+      "Telefoon": d.telefoon || "Niet opgegeven",
+      "Beschikbare avond(en)": d.avonden.join(" en "),
+      "Eventuele voorkeur": d.voorkeur || "Geen voorkeur",
+      "Ervaring / opmerkingen": d.bericht || "Geen",
+    };
+
+    const label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Bezig met versturen...";
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !(data.success === true || data.success === "true")) throw new Error("niet verstuurd");
+      showConfirm("Bedankt " + d.naam + "!", "Je aanmelding is verstuurd. We nemen contact met je op zodra de groep compleet is.", d, false);
+      form.reset();
+    } catch (err) {
+      showConfirm("Versturen lukte even niet", "Sorry, er ging iets mis bij het versturen. Je aanmelding is niet verloren: klik op ‘Open e-mail’ of kopieer de tekst hieronder en mail die naar " + CONTACT_EMAIL + ".", d, true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    }
   });
 
   copyBtn.addEventListener("click", async function () {
