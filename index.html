@@ -127,8 +127,26 @@
             <input id="naam" name="naam" type="text" autocomplete="name" required>
           </div>
           <div class="field">
+            <label for="adres">Straat en huisnummer</label>
+            <input id="adres" name="adres" type="text" autocomplete="street-address" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="postcode">Postcode</label>
+              <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required>
+            </div>
+            <div class="field">
+              <label for="woonplaats">Woonplaats</label>
+              <input id="woonplaats" name="woonplaats" type="text" autocomplete="address-level2" required>
+            </div>
+          </div>
+          <div class="field">
             <label for="email">E-mailadres</label>
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="telefoon">Telefoonnummer <span class="opt">(optioneel)</span></label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel">
           </div>
           <fieldset class="field">
             <legend>Op welke avond(en) kun je? <span class="opt">(kies er één of allebei)</span></legend>

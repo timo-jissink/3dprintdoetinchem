@@ -22,6 +22,9 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
     const tel = form.querySelector('[name="telefoon"]');
     return {
       naam: form.naam.value.trim(),
+      adres: form.adres.value.trim(),
+      postcode: form.postcode.value.trim().toUpperCase(),
+      woonplaats: form.woonplaats.value.trim(),
       email: form.email.value.trim(),
       telefoon: tel ? tel.value.trim() : "",
       avonden: Array.from(form.querySelectorAll('input[name="avond"]:checked')).map((c) => c.value),
@@ -41,6 +44,8 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
       "Ik meld me graag vrijblijvend aan voor de 3D-print cursus in Doetinchem.",
       "",
       "Naam: " + d.naam,
+      "Adres: " + d.adres,
+      "Postcode en woonplaats: " + d.postcode + " " + d.woonplaats,
       "E-mail: " + d.email,
     ];
     if (d.telefoon) lines.push("Telefoon: " + d.telefoon);
@@ -60,6 +65,9 @@ const CONTACT_EMAIL = "info@tjprojects.nl";
     errorEl.hidden = true;
     const d = collect();
     if (!d.naam) return showError("Vul je naam in.", form.naam);
+    if (!d.adres) return showError("Vul je straat en huisnummer in.", form.adres);
+    if (!d.postcode) return showError("Vul je postcode in.", form.postcode);
+    if (!d.woonplaats) return showError("Vul je woonplaats in.", form.woonplaats);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return showError("Vul een geldig e-mailadres in.", form.email);
     if (!d.avonden.length) return showError("Kies op welke avond(en) je kunt.", form.querySelector('input[name="avond"]'));
 
