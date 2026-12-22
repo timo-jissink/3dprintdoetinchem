@@ -1,7 +1,7 @@
-// Aanmeldingen worden via FormSubmit direct gemaild naar CONTACT_EMAIL.
+// Aanmeldingen worden via eigen PHP-endpoint direct gemaild naar CONTACT_EMAIL.
 const CONTACT_EMAIL = "info@tjprojects.nl";
 const CC_EMAIL = "arpadroid@gmail.com";
-const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+const ENDPOINT = "https://arpanet.synology.me/3dprintdoetinchem/";
 
 (function () {
   const form = document.getElementById("signup-form");
